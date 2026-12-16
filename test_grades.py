@@ -70,7 +70,17 @@ def test_passing_boundary(grade, expected):
 #       with pytest.raises(ValueError):
 #           compute_final_grade(...)
 # ---------------------------------------------------------------------
-
+@pytest.mark.parametrize("prelim, midterm, finals", [
+    (-1, 80, 80),
+    (101, 80, 80),
+    (80, -1, 80),
+    (80, 101, 80),
+    (80, 80, -1),
+    (80, 80, 101),
+])
+def test_invalid_scores(prelim, midterm, finals):
+    with pytest.raises(ValueError):
+        compute_final_grade(prelim, midterm, finals)
 
 # ---------------------------------------------------------------------
 # TODO 5 (optional) – ROUNDING
