@@ -53,7 +53,15 @@ def test_maximum_scores():
 # TODO 3 – THE PASSING BOUNDARY (remark)
 #   74.99 -> ?    75 -> ?    (and maybe 75.01, 0, 100)
 # ---------------------------------------------------------------------
-
+@pytest.mark.parametrize("grade, expected", [
+    (74.99, "FAILED"),
+    (75, "PASSED"),
+    (75.01, "PASSED"),
+    (0, "FAILED"),
+    (100, "PASSED"),
+])
+def test_passing_boundary(grade, expected):
+    assert remark(grade) == expected
 
 # ---------------------------------------------------------------------
 # TODO 4 – INVALID SCORES
