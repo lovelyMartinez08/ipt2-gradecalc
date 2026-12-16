@@ -86,3 +86,6 @@ def test_invalid_scores(prelim, midterm, finals):
 # TODO 5 (optional) – ROUNDING
 #   The result is rounded to 2 decimals. Find inputs that prove it.
 # ---------------------------------------------------------------------
+def test_round_to_two_decimals():
+    result = compute_final_grade(80.03, 80, 80)
+    assert result == pytest.approx(80.01)
