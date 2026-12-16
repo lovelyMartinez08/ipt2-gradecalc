@@ -1,0 +1,15 @@
+# .gitignore (Python project) – from Slide 9
+# Only needed if you did NOT pick the "Python" .gitignore template when creating the repo.
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
